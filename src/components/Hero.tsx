@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/motion";
+import { useAudio } from "./AudioProvider";
 import Button from "./Button";
 
 /*
@@ -23,6 +24,7 @@ const GAZE = [
 
 export default function Hero({ start }: { start: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const { isPlaying, isHookActive, activeLyric } = useAudio();
 
   useEffect(() => {
     if (!start) return;
@@ -103,8 +105,13 @@ export default function Hero({ start }: { start: boolean }) {
   }, [start]);
 
   return (
-    <section className="hero" id="top" ref={root}>
+    <section
+      className={`hero${isPlaying ? " is-playing" : ""}${isHookActive ? " is-hook" : ""}`}
+      id="top"
+      ref={root}
+    >
       <div className="hero__bg" aria-hidden />
+      <div className="hero__aura" aria-hidden />
 
       <div className="hero__manwrap">
         <div className="hero__man">
@@ -129,6 +136,11 @@ export default function Hero({ start }: { start: boolean }) {
       </div>
 
       <div className="hero__veil" aria-hidden />
+
+      <div className={`hero__lyric${activeLyric ? " is-visible" : ""}`} aria-live="polite" aria-atomic="true">
+        <span className="hero__lyric-dot" aria-hidden />
+        <span className="hero__lyric-txt">{activeLyric ?? "They call him KING · We say SRK"}</span>
+      </div>
 
       <aside className="hero__side hero__fade">
         <span className="hero__eyebrow">

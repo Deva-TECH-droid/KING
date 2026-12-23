@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, scroller } from "@/lib/motion";
+import { AudioProvider } from "./AudioProvider";
 import Cursor from "./Cursor";
 import Loader from "./Loader";
+import MusicPlayer from "./MusicPlayer";
 import Nav from "./Nav";
 import Hero from "./Hero";
 import Gallery from "./Gallery";
@@ -43,17 +45,18 @@ export default function Experience() {
   }, [phase]);
 
   return (
-    <>
+    <AudioProvider>
       <Cursor />
       <div className="grain" aria-hidden />
       {phase !== "ready" && <Loader onReveal={onReveal} onDone={onDone} />}
       <Nav show={phase !== "loading"} />
+      <MusicPlayer show={phase !== "loading"} />
       <main>
         <Hero start={phase !== "loading"} />
         <Gallery />
         <CardDeal />
         <Finale />
       </main>
-    </>
+    </AudioProvider>
   );
 }

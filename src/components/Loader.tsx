@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/motion";
+import { HERO_SYNC_TIME, useAudio } from "./AudioProvider";
 import { burnAway, warmBurn } from "./burn";
 
 /*
@@ -62,10 +63,48 @@ function snapshot(root: HTMLElement) {
 
 export default function Loader({ onReveal, onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
+  const { playFrom, markStarted } = useAudio();
+  const [readyToEnter, setReadyToEnter] = useState(false);
+  const enteredRef = useRef(false);
+  const igniteRef = useRef<(() => void) | null>(null);
   const cb = useRef({ onReveal, onDone });
   useEffect(() => {
     cb.current = { onReveal, onDone };
   }, [onReveal, onDone]);
+
+  const enterExperience = useCallback(
+    (withSound: boolean) => {
+      if (enteredRef.current || !igniteRef.current) return;
+      enteredRef.current = true;
+      if (withSound) {
+        void playFrom(HERO_SYNC_TIME);
+      } else {
+        markStarted();
+      }
+      const el = root.current;
+      if (el) {
+        gsap.to(el.querySelectorAll(".ld__ui, .ld__halo, .ld__embers, .ld__enter"), {
+          autoAlpha: 0,
+          duration: 0.25,
+          ease: "power2.in",
+        });
+      }
+      igniteRef.current();
+    },
+    [markStarted, playFrom],
+  );
+
+  useEffect(() => {
+    if (!readyToEnter) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        enterExperience(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [readyToEnter, enterExperience]);
 
   useEffect(() => {
     const el = root.current!;
@@ -112,6 +151,7 @@ export default function Loader({ onReveal, onDone }: Props) {
         onEnd: () => cb.current.onDone(),
       });
     };
+    igniteRef.current = ignite;
 
     /* crown and counter follow the load: high and blurred at 000, seated at 100 */
     const tick = () => {
@@ -152,12 +192,13 @@ export default function Loader({ onReveal, onDone }: Props) {
       }
     };
 
-    /* at 100 the fire takes at once; the settle and glint play out under the flames */
+    /* at 100 the crown settles, a gold glint passes over, and the Enter CTA invites the visitor */
     const land = () => {
       gsap.set(wrap, { yPercent: 0, rotation: 0 });
       crown.style.filter = "blur(0px) brightness(1) drop-shadow(0 18px 26px rgba(0,0,0,.85))";
-      ignite();
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({
+        onComplete: () => setReadyToEnter(true),
+      });
       tl.timeScale(speed);
       tl.to(wrap, { keyframes: { yPercent: [0, 1.6, 0] }, duration: 0.5, ease: "power2.out" }, 0)
         .to(wrap, { rotation: 0, duration: 0.4, ease: "power2.out" }, 0)
@@ -165,7 +206,7 @@ export default function Loader({ onReveal, onDone }: Props) {
         .set(q(".ld__glint"), { autoAlpha: 1 }, 0.05)
         .fromTo(q(".ld__glint"), { backgroundPosition: "130% 0" }, { backgroundPosition: "-30% 0", duration: 0.9, ease: "power2.inOut" }, 0.05)
         .fromTo(q(".ld__spark"), { scale: 1 }, { scale: 3.5, autoAlpha: 0, duration: 0.5, ease: "power2.out" }, 0)
-        .to(q(".ld__ui, .ld__meter, .ld__halo, .ld__embers"), { autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 0);
+        .to(q(".ld__meter"), { autoAlpha: 0, y: -6, duration: 0.35, ease: "power2.in" }, 0.15);
     };
 
     /* a slow drift of embers, for life in the black */
@@ -251,6 +292,33 @@ export default function Loader({ onReveal, onDone }: Props) {
             <b className="ld__num">000</b>
             <i>/100</i>
           </span>
+        </div>
+
+        <div className={`ld__enter${readyToEnter ? " is-ready" : ""}`}>
+          <button
+            type="button"
+            className="ld__enterbtn"
+            data-magnetic
+            data-cursor="Enter"
+            onClick={() => enterExperience(true)}
+            disabled={!readyToEnter}
+          >
+            <span className="ld__enterglow" aria-hidden />
+            <span className="ld__enterico" aria-hidden>
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="ld__entertxt">Enter Experience</span>
+          </button>
+          <button
+            type="button"
+            className="ld__silent"
+            onClick={() => enterExperience(false)}
+            disabled={!readyToEnter}
+          >
+            Enter without sound
+          </button>
         </div>
       </div>
 
