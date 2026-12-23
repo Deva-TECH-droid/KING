@@ -1,6 +1,10 @@
 <a id="top"></a>
 
 <p align="center">
+  <img src="public/readme/hero.gif" alt="Animated reel of five scenes from the KING trailer" width="100%">
+</p>
+
+<p align="center">
   <img src="public/readme/banner.jpg" alt="KING: red-eyed portrait of Shah Rukh Khan in front of blood-red lettering" width="100%">
 </p>
 
