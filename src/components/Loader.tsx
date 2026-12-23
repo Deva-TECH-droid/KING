@@ -63,7 +63,11 @@ function snapshot(root: HTMLElement) {
 
 export default function Loader({ onReveal, onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const { playFrom, markStarted } = useAudio();
+  const { playFrom, markStarted, isPlaying } = useAudio();
+  const isPlayingRef = useRef(isPlaying);
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
   const [readyToEnter, setReadyToEnter] = useState(false);
   const enteredRef = useRef(false);
   const igniteRef = useRef<(() => void) | null>(null);
@@ -77,7 +81,9 @@ export default function Loader({ onReveal, onDone }: Props) {
       if (enteredRef.current || !igniteRef.current) return;
       enteredRef.current = true;
       if (withSound) {
-        void playFrom(HERO_SYNC_TIME);
+        if (!isPlayingRef.current) {
+          void playFrom(HERO_SYNC_TIME, "theme");
+        }
       } else {
         markStarted();
       }
@@ -230,6 +236,8 @@ export default function Loader({ onReveal, onDone }: Props) {
     });
 
     const intro = gsap.timeline({ delay: 0.2 });
+    // Attempt starting the theme song's main line right at 0% loading
+    void playFrom(HERO_SYNC_TIME, "theme");
     intro
       .fromTo(q(".ld__frame i"), { autoAlpha: 0, scale: 1.4 }, { autoAlpha: 1, scale: 1, stagger: 0.05, duration: 1, ease: "expo.out" }, 0)
       .fromTo(q(".ld__ui > *"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.9, ease: "power3.out" }, 0.1)
@@ -260,7 +268,7 @@ export default function Loader({ onReveal, onDone }: Props) {
       window.removeEventListener("keydown", skip);
       stopBurn?.();
     };
-  }, []);
+  }, [playFrom]);
 
   return (
     <div className="ld" ref={root} aria-label="Loading KING">

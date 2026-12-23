@@ -22,9 +22,21 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KING — In cinemas 24.12.26 | Fan concept by buildwith.gautam",
+  title: "KING — In cinemas 24.12.26 | Fan concept by Devansh Upadhyay",
   description:
-    "A fan-made cinematic experience for Siddharth Anand's KING, starring Shah Rukh Khan. Designed and built by @buildwith.gautam. Not affiliated with Red Chillies Entertainment or Marflix.",
+    "A fan-made cinematic experience for Siddharth Anand's KING, starring Shah Rukh Khan. Designed and built by Devansh Upadhyay. Not affiliated with Red Chillies Entertainment or Marflix.",
+  openGraph: {
+    title: "KING — In cinemas 24.12.26 | Fan concept by Devansh Upadhyay",
+    description:
+      "A fan-made cinematic experience for Siddharth Anand's KING, starring Shah Rukh Khan. Designed and built by Devansh Upadhyay. Not affiliated with Red Chillies Entertainment or Marflix.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KING — In cinemas 24.12.26 | Fan concept by Devansh Upadhyay",
+    description:
+      "A fan-made cinematic experience for Siddharth Anand's KING, starring Shah Rukh Khan. Designed and built by Devansh Upadhyay. Not affiliated with Red Chillies Entertainment or Marflix.",
+  },
 };
 
 export const viewport: Viewport = {

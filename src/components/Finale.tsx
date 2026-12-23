@@ -1,17 +1,35 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { useAudio } from "./AudioProvider";
 import PushpinTearFooter from "./ui/pushpin-tear-footer";
 
 const BOOK = "https://in.bookmyshow.com/";
-const IG = "https://www.instagram.com/buildwith.gautam/";
+const IG = "https://www.instagram.com/dev_ka_ansh0603/";
 
 /*
  * The closing footer: a black bill, like the rest of the page, pinned with a blood-red pin and torn away
  * to show the clotted-red stock beneath, with the KING wordmark printed on it. Click the pin to rip a new edge.
  */
 export default function Finale() {
+  const root = useRef<HTMLElement>(null);
+  const { switchTrack } = useAudio();
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        void switchTrack(entry.isIntersecting ? "swagat" : "theme");
+      },
+      { rootMargin: "140px 0px 0px 0px", threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [switchTrack]);
+
   return (
-    <section className="fn" id="tickets">
+    <section className="fn" id="tickets" ref={root}>
       <PushpinTearFooter
         className="kfoot"
         brand="KING"
@@ -34,7 +52,7 @@ export default function Finale() {
         mark="Opening · 24.12.26"
         timeZone="Asia/Kolkata"
         timeLabel="IST"
-        socials={[{ icon: "ig", label: "Instagram · @buildwith.gautam", href: IG }]}
+        socials={[{ icon: "ig", label: "Instagram · Devansh Upadhyay", href: IG }]}
         columns={[
           {
             title: "explore",
@@ -58,7 +76,7 @@ export default function Finale() {
         ]}
         copyright="Footage © its owners"
         credit="Fan concept · not affiliated with Red Chillies, Marflix or the makers of KING"
-        handle={{ label: "@buildwith.gautam", href: IG }}
+        handle={{ label: "Devansh Upadhyay", href: IG }}
         fontSans="var(--f-body), system-ui, sans-serif"
       />
     </section>

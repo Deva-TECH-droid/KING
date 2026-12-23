@@ -2223,6 +2223,33 @@ canvas {
   border: 1.5px solid var(--blood-hi);
   cursor: pointer;
 }
+.mplayer__tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.mplayer__trackbtn {
+  border: 1px solid rgba(241, 233, 228, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--mute);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.mplayer__trackbtn:hover {
+  color: var(--bone);
+  border-color: rgba(241, 233, 228, 0.28);
+}
+.mplayer__trackbtn.is-active {
+  color: var(--bone);
+  border-color: rgba(208, 18, 27, 0.65);
+  background: rgba(208, 18, 27, 0.18);
+}
 
 @media (max-width: 768px) {
   .mplayer {

@@ -12,6 +12,8 @@ function formatTime(sec: number) {
 
 export default function MusicPlayer({ show }: { show: boolean }) {
   const {
+    activeTrack,
+    trackTitle,
     isPlaying,
     isMuted,
     volume,
@@ -19,6 +21,7 @@ export default function MusicPlayer({ show }: { show: boolean }) {
     duration,
     isHookActive,
     togglePlay,
+    switchTrack,
     toggleMute,
     setVolume,
     seek,
@@ -74,10 +77,16 @@ export default function MusicPlayer({ show }: { show: boolean }) {
               <i />
               <i />
             </div>
-            <span className="mplayer__title">KING · SRK ANTHEM</span>
+            <span className="mplayer__title">{trackTitle}</span>
           </div>
           <span className="mplayer__sub">
-            {isHookActive ? "We say SRK" : isPlaying ? "Now playing" : "Click to play soundtrack"}
+            {isHookActive
+              ? "We say SRK"
+              : activeTrack === "swagat" && isPlaying
+                ? "Finale · Karo Swagat"
+                : isPlaying
+                  ? "Now playing"
+                  : "Click to play soundtrack"}
           </span>
         </div>
 
@@ -160,6 +169,23 @@ export default function MusicPlayer({ show }: { show: boolean }) {
               aria-label="Volume"
               className="mplayer__slider"
             />
+          </div>
+
+          <div className="mplayer__tracks" role="group" aria-label="Select soundtrack">
+            <button
+              type="button"
+              className={`mplayer__trackbtn${activeTrack === "theme" ? " is-active" : ""}`}
+              onClick={() => void switchTrack("theme")}
+            >
+              SRK Anthem
+            </button>
+            <button
+              type="button"
+              className={`mplayer__trackbtn${activeTrack === "swagat" ? " is-active" : ""}`}
+              onClick={() => void switchTrack("swagat")}
+            >
+              Karo Swagat
+            </button>
           </div>
         </div>
       )}
