@@ -1,5 +1,14 @@
 <a id="top"></a>
 
+<!-- VIDEO PLAYER: GitHub editor mein public/readme/reel.mp4 ko drag karke is line ke neeche chhodo -->
+
+<p align="center">
+  <a href="https://www.youtube.com/results?search_query=KING+official+trailer+Red+Chillies+Entertainment">
+    <img src="public/readme/trailer.jpg" alt="Watch the KING trailer on YouTube" width="100%">
+  </a><br>
+  <b>▶ Click to watch the trailer on YouTube</b>
+</p>
+
 <p align="center">
   <img src="public/readme/hero.gif" alt="Animated reel of five scenes from the KING trailer" width="100%">
 </p>
